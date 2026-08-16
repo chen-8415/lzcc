@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>李子琛 · 个人简历</title>
+    <style>
+        /* ===== 基础变量 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --primary-bg: #eff6ff;
+            --accent: #f59e0b;
+            --ripple-color: var(--primary);
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 12px 40px rgba(37, 99, 235, 0.10);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            --max-width: 1100px;
+            --nav-height: 64px;
+            --card-width: 340px;
+            --card-gap: 32px;
+            --card-height: 440px;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border: #334155;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 12px 40px rgba(37, 99, 235, 0.20);
+            --primary-bg: #1e293b;
+        }
+
+        /* 主题色 */
+        [data-theme-color="purple"] {
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --primary-dark: #7c3aed;
+            --primary-bg: #ede9fe;
+            --accent: #d946ef;
+            --ripple-color: var(--primary);
+            --shadow-hover: 0 12px 40px rgba(139, 92, 246, 0.20);
+        }
+        [data-theme-color="green"] {
+            --primary: #10b981;
+            --primary-light: #34d399;
+            --primary-dark: #059669;
+            --primary-bg: #d1fae5;
+            --accent: #f59e0b;
+            --ripple-color: var(--primary);
+            --shadow-hover: 0 12px 40px rgba(16, 185, 129, 0.20);
+        }
+        [data-theme-color="orange"] {
+            --primary: #f59e0b;
+            --primary-light: #fbbf24;
+            --primary-dark: #d97706;
+            --primary-bg: #fef3c7;
+            --accent: #ef4444;
+            --ripple-color: var(--primary);
+            --shadow-hover: 0 12px 40px rgba(245, 158, 11, 0.20);
+        }
+        [data-theme-color="pink"] {
+            --primary: #ec4899;
+            --primary-light: #f472b6;
+            --primary-dark: #db2777;
+            --primary-bg: #fce7f3;
+            --accent: #8b5cf6;
+            --ripple-color: var(--primary);
+            --shadow-hover: 0 12px 40px rgba(236, 72, 153, 0.20);
+        }
+
+        [data-theme="dark"][data-theme-color="purple"] {
+            --primary-bg: #2e1a47;
+        }
+        [data-theme="dark"][data-theme-color="green"] {
+            --primary-bg: #0f3d2a;
+        }
+        [data-theme="dark"][data-theme-color="orange"] {
+            --primary-bg: #3d2b0a;
+        }
+        [data-theme="dark"][data-theme-color="pink"] {
+            --primary-bg: #3d1a2e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background var(--transition), color var(--transition);
+            padding-top: var(--nav-height);
+            overflow-x: hidden;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ===== 滚动条 ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* ===== 容器 ===== */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== 导航栏 ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            transition: background var(--transition), border var(--transition);
+        }
+        [data-theme="dark"] nav {
+            background: rgba(15, 23, 42, 0.78);
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            text-decoration: none;
+        }
+        .nav-logo span {
+            color: var(--primary);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.35rem 0.7rem;
+            border-radius: 30px;
+            transition: all var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+            background: var(--primary-bg);
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .nav-actions button {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0.3rem 0.5rem;
+            border-radius: 30px;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-actions button:hover {
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+        .nav-actions .print-btn {
+            font-size: 0.9rem;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 3rem 0 2rem;
+            position: relative;
+            background: linear-gradient(135deg, var(--bg), var(--primary-bg));
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            min-height: 3.5rem;
+        }
+        .hero-content h1 .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-content h1 .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: var(--primary);
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blink 0.8s step-end infinite;
+        }
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+        .hero-content .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin: 0.5rem 0 1rem;
+        }
+        .hero-content .bio {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 90%;
+            margin-bottom: 1.2rem;
+        }
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+        .hero-tags .badge {
+            display: inline-block;
+            background: var(--primary-bg);
+            color: var(--primary);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.45rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            text-decoration: none;
+            background: var(--primary);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.03);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* 头像与统计区域 */
+        .hero-image-stats {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        /* ===== 头像 3D 优化交互 ===== */
+        .avatar-wrapper {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            perspective: 800px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+        .avatar-ring {
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top: 2px solid var(--primary);
+            border-right: 2px solid var(--accent);
+            animation: spin 4s linear infinite;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .avatar-glow {
+            position: absolute;
+            inset: -20px;
+            border-radius: 50%;
+            background: conic-gradient(from 45deg, var(--primary), var(--accent), var(--primary));
+            filter: blur(20px);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .avatar-wrapper:hover .avatar-ring {
+            opacity: 1;
+        }
+        .avatar-wrapper:hover .avatar-glow {
+            opacity: 0.6;
+            transform: scale(1.1);
+        }
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow);
+            background: #fff;
+            transition: box-shadow 0.3s, transform 0.1s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+        .avatar-wrapper:hover .avatar-img {
+            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.25);
+        }
+        .avatar-badge {
+            position: absolute;
+            bottom: -6px;
+            right: -10px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text);
+            box-shadow: var(--shadow);
+            z-index: 2;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: scale(0.8);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .avatar-wrapper:hover .avatar-badge {
+            transform: scale(1);
+            opacity: 1;
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            width: 100%;
+        }
+        .stat-item {
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.2rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+        .stat-item .number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        .stat-item .label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ============================================================
+           🎯 横向滑动容器 (卡片面积已增大)
+           ============================================================ */
+        .scroll-pin-wrapper {
+            position: relative;
+            height: 300vh;
+            margin-top: 2rem;
+        }
+
+        .scroll-pin-sticky {
+            position: sticky;
+            top: 5vh;
+            overflow: hidden;
+            padding-bottom: 1rem;
+            z-index: 10;
+            height: 90vh;
+        }
+
+        .horizontal-track-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .horizontal-track {
+            display: flex;
+            flex-direction: row;
+            gap: var(--card-gap);
+            padding: 0 1rem;
+            width: max-content;
+            will-change: transform;
+        }
+
+        /* ===== 卡片样式 ===== */
+        .slide-card {
+            flex: 0 0 var(--card-width);
+            height: var(--card-height);
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            padding: 2.2rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: transform var(--transition), box-shadow var(--transition),
+                border-color var(--transition);
+            transform-style: preserve-3d;
+            perspective: 800px;
+            user-select: none;
+            position: relative;
+        }
+        .slide-card:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+        .slide-card:active {
+            transform: scale(0.96);
+        }
+        .slide-card .card-emoji {
+            font-size: 4.2rem;
+            line-height: 1;
+            margin-bottom: 0.8rem;
+            display: block;
+            transition: transform 0.3s;
+            transform: translateZ(20px);
+        }
+        .slide-card:hover .card-emoji {
+            transform: scale(1.15) rotate(-4deg) translateZ(30px);
+        }
+        .slide-card .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            transform: translateZ(10px);
+            margin-bottom: 0.2rem;
+        }
+        .slide-card .card-sub {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+            transform: translateZ(5px);
+        }
+        .slide-card .card-index {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            opacity: 0.4;
+            font-family: monospace;
+        }
+        .slide-card.active-tile {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .slide-card.tilt-3d {
+            transition: transform 0.08s ease-out;
+        }
+
+        /* ===== 风筝容器 ===== */
+        .kite-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+            overflow: visible;
+        }
+
+        .kite {
+            position: absolute;
+            font-size: 4.2rem;
+            transform-origin: center center;
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.15));
+            will-change: transform;
+            transition: none;
+            text-shadow: 0 0 30px rgba(255,200,50,0.2);
+            line-height: 1;
+        }
+
+        .kite-string {
+            position: absolute;
+            width: 2px;
+            background: var(--text-muted);
+            opacity: 0.25;
+            transform-origin: top center;
+            height: 60px;
+            border-radius: 1px;
+            pointer-events: none;
+        }
+
+        /* ===== 进度指示器 ===== */
+        .scroll-progress {
+            position: sticky;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 0.4rem 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.7);
+        }
+        [data-theme="dark"] .scroll-progress {
+            background: rgba(15, 23, 42, 0.7);
+        }
+        .scroll-progress .bar {
+            width: 100px;
+            height: 4px;
+            border-radius: 4px;
+            background: var(--border);
+            overflow: hidden;
+        }
+        .scroll-progress .bar .fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width 0.1s linear;
+        }
+
+        /* ===== Emoji 动画 ===== */
+        .emoji-trigger {
+            display: inline-block;
+            cursor: pointer;
+            font-size: 1.3rem;
+            line-height: 1;
+            transition: transform 0.15s;
+            user-select: none;
+            padding: 0 3px;
+            border-radius: 6px;
+            margin: 0 1px;
+        }
+        .emoji-trigger:hover {
+            transform: scale(1.2);
+            background: var(--primary-bg);
+        }
+        .emoji-trigger:active {
+            transform: scale(0.9);
+        }
+
+        /* ============================================================
+           OVERLAY (点击卡片后弹出详情)
+           ============================================================ */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .overlay-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .overlay.open .overlay-backdrop {
+            opacity: 1;
+        }
+
+        .overlay-card {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            max-height: 85vh;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+            padding: 2rem 2.2rem;
+            overflow-y: auto;
+            transform: scale(0.3);
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                opacity 0.4s ease;
+            border: 1px solid var(--border);
+            transform-origin: center center;
+        }
+        .overlay.open .overlay-card {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .overlay-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: var(--bg);
+            border: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 40px;
+            transition: all 0.25s;
+            z-index: 10;
+            margin-top: -0.5rem;
+            margin-right: -0.5rem;
+        }
+        .overlay-close:hover {
+            background: var(--primary-bg);
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .overlay-card .ol-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .overlay-card .ol-title .ol-emoji {
+            font-size: 2rem;
+        }
+        .overlay-card .ol-sub {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.8rem;
+        }
+
+        .ol-body .exp-item {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .ol-body .exp-item:last-child {
+            border-bottom: none;
+        }
+        .ol-body .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .ol-body .exp-header h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+        .ol-body .exp-header .meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .ol-body .exp-sub {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.2rem;
+        }
+        .ol-body .exp-desc {
+            list-style: none;
+            padding-left: 0;
+        }
+        .ol-body .exp-desc li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding-left: 1.2rem;
+            position: relative;
+            margin-bottom: 0.15rem;
+        }
+        .ol-body .exp-desc li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .ol-body .edu-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .ol-body .edu-item:last-child {
+            border-bottom: none;
+        }
+        .ol-body .edu-item .school {
+            font-weight: 700;
+        }
+        .ol-body .edu-item .major {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .ol-body .edu-item .year {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .ol-body .edu-detail {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding-left: 1rem;
+            margin-top: 0.1rem;
+        }
+
+        .ol-body .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        .ol-body .skill-group h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.2rem;
+        }
+        .ol-body .skill-group .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+        .ol-body .skill-group .badge {
+            background: var(--primary-bg);
+            color: var(--primary);
+            padding: 0.15rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+        }
+
+        .ol-body .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        .ol-body .project-card {
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--border);
+        }
+        .ol-body .project-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .ol-body .project-card .p-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        .ol-body .project-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin: 0.3rem 0;
+        }
+        .ol-body .project-card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+        .ol-body .project-card .tag {
+            background: var(--bg-card);
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        /* ===== 证书网格 ===== */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            padding-top: 1rem;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .cert-grid::-webkit-scrollbar {
+            width: 4px;
+        }
+        .cert-grid::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        .cert-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: zoom-in;
+            aspect-ratio: 16 / 11;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cert-item:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: var(--shadow-hover);
+            z-index: 2;
+        }
+        .cert-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #fff;
+            display: block;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            margin-top: 2rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .quote-wrapper {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.15rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .quote-wrapper:hover .quote-text {
+            color: var(--primary);
+        }
+
+        .quote-text {
+            font-size: 2.4rem;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--text-secondary);
+            transition: color 0.3s;
+            line-height: 1.2;
+            letter-spacing: 0.02em;
+        }
+
+        .quote-hint {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+            user-select: none;
+        }
+        .quote-wrapper:hover .quote-hint {
+            opacity: 1;
+        }
+
+        footer .copyright {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== Back to Top ===== */
+        .back-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+            transition: all var(--transition);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+            z-index: 999;
+        }
+        .back-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .back-top:hover {
+            transform: scale(1.08) rotate(8deg);
+            background: var(--primary-dark);
+        }
+
+        /* ===== Ripple ===== */
+        .ripple {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--ripple-color), transparent);
+            transform: scale(0);
+            animation: rippleAnim 0.8s ease-out forwards;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        @keyframes rippleAnim {
+            0% {
+                transform: scale(0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* ===== 彩蛋撒花 ===== */
+        .confetti-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        .confetti-piece {
+            position: absolute;
+            font-size: 1.8rem;
+            animation: confettiFall 2.5s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(0.5);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg) scale(1.2);
+            }
+        }
+
+        /* ===== Print ===== */
+        @media print {
+            nav,
+            .back-top,
+            .nav-actions,
+            .hero-canvas,
+            .ripple,
+            .overlay,
+            .fly-tool,
+            .fly-book,
+            .confetti-container,
+            .scroll-progress,
+            .kite-wrapper {
+                display: none !important;
+            }
+            body {
+                padding-top: 0;
+                background: #fff !important;
+                color: #000 !important;
+            }
+            .scroll-pin-wrapper {
+                height: auto !important;
+            }
+            .scroll-pin-sticky {
+                position: static !important;
+                height: auto !important;
+                overflow: visible !important;
+                top: auto !important;
+            }
+            .horizontal-track {
+                transform: none !important;
+                flex-wrap: wrap;
+                gap: 1.5rem;
+                width: 100% !important;
+                padding: 0 !important;
+            }
+            .slide-card {
+                flex: 1 1 240px;
+                height: auto;
+                min-height: 180px;
+                break-inside: avoid;
+                border: 1px solid #ccc !important;
+            }
+            .hero {
+                background: #fff !important;
+            }
+            .hero-grid {
+                display: block !important;
+            }
+            .hero-stats {
+                margin-top: 1rem;
+            }
+            .stat-item {
+                border: 1px solid #ccc !important;
+            }
+            .emoji-trigger {
+                cursor: default !important;
+            }
+            .emoji-trigger:hover {
+                transform: none !important;
+                background: none !important;
+            }
+            [data-theme="dark"] {
+                --bg: #fff !important;
+                --bg-card: #fff !important;
+                --text: #000 !important;
+                --text-secondary: #333 !important;
+                --border: #ddd !important;
+            }
+            .quote-text {
+                font-size: 1.6rem !important;
+            }
+            .quote-hint {
+                font-size: 0.6rem !important;
+            }
+        }
+
+        /* ============================================================
+           响应式适配
+           ============================================================ */
+        @media (max-width: 1024px) {
+            :root {
+                --card-width: 290px;
+                --card-height: 380px;
+                --card-gap: 28px;
+            }
+            .slide-card .card-emoji {
+                font-size: 3.6rem;
+            }
+            .slide-card .card-title {
+                font-size: 1.3rem;
+            }
+            .slide-card .card-sub {
+                font-size: 0.9rem;
+            }
+            .quote-text {
+                font-size: 2rem !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .hero-content .bio {
+                max-width: 100%;
+            }
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.6rem;
+            }
+            .stat-item .number {
+                font-size: 1.4rem;
+            }
+            .nav-links a {
+                font-size: 0.7rem;
+                padding: 0.2rem 0.5rem;
+            }
+            .nav-logo {
+                font-size: 0.95rem;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            :root {
+                --card-width: 240px;
+                --card-height: 320px;
+                --card-gap: 20px;
+            }
+            .slide-card {
+                padding: 1.6rem 1.2rem;
+            }
+            .slide-card .card-emoji {
+                font-size: 3rem;
+            }
+            .slide-card .card-title {
+                font-size: 1.1rem;
+            }
+            .slide-card .card-sub {
+                font-size: 0.8rem;
+            }
+            .overlay-card {
+                padding: 1.2rem;
+                max-height: 90vh;
+            }
+            .overlay-card .ol-title {
+                font-size: 1.3rem;
+            }
+            .ol-body .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .ol-body .skills-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .scroll-progress {
+                padding: 0.3rem 0.8rem;
+                font-size: 0.7rem;
+            }
+            .scroll-progress .bar {
+                width: 60px;
+            }
+            .kite {
+                font-size: 3rem !important;
+            }
+            .quote-text {
+                font-size: 1.8rem !important;
+            }
+            .quote-hint {
+                font-size: 0.6rem !important;
+            }
+            .avatar-wrapper {
+                width: 120px;
+                height: 120px;
+            }
+            .cert-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .nav-inner {
+                flex-wrap: wrap;
+                gap: 0.3rem;
+                padding: 0 12px;
+            }
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                gap: 0.1rem;
+            }
+            .nav-actions {
+                gap: 0.2rem;
+            }
+            :root {
+                --card-width: 180px;
+                --card-height: 250px;
+                --card-gap: 14px;
+            }
+            .slide-card {
+                padding: 1.2rem 0.8rem;
+            }
+            .slide-card .card-emoji {
+                font-size: 2.4rem;
+            }
+            .slide-card .card-title {
+                font-size: 0.95rem;
+            }
+            .slide-card .card-sub {
+                font-size: 0.7rem;
+            }
+            .slide-card .card-index {
+                font-size: 0.6rem;
+                top: 10px;
+                right: 14px;
+            }
+            .overlay-card {
+                padding: 1rem;
+                border-radius: var(--radius-sm);
+            }
+            .ol-body .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .scroll-progress .bar {
+                width: 40px;
+            }
+            .kite {
+                font-size: 2.4rem !important;
+            }
+            .quote-text {
+                font-size: 1.4rem !important;
+            }
+            .quote-hint {
+                font-size: 0.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 导航栏 ===== -->
+    <nav role="navigation" aria-label="主导航">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">李子<span>琛</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">首页</a></li>
+                <li><a href="#cards">板块</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="themeToggle" aria-label="切换深色/浅色模式">🌓</button>
+                <button id="colorToggle" aria-label="切换主题色">🎨</button>
+                <button class="print-btn" onclick="window.print()" aria-label="打印">🖨️</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== Back to Top ===== -->
+    <button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+    <!-- ===== Main ===== -->
+    <main>
+
+        <!-- ===== Hero ===== -->
+        <section id="hero" class="hero">
+            <canvas class="hero-canvas" id="particleCanvas"></canvas>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h1 id="typingTitle">你好，我是 <span class="highlight"></span><span class="cursor"></span></h1>
+                    <p class="subtitle">准大一 · 交通工程 · 河北工业大学</p>
+                    <p class="bio">
+                        高中三年担任团支书与体育委员，组织红色主题班会与趣味运动会，带领班级取得团体第二名。
+                        热爱运动与团队协作，相信「山高千仞，只登一步」。
+                    </p>
+                    <div class="hero-tags">
+                        <span class="badge">🏅 优秀学生干部</span>
+                        <span class="badge">📊 Office 高级应用</span>
+                        <span class="badge">🏸 乒乓球 · 羽毛球</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="mailto:2128196504@qq.com" class="btn">📧 发送邮件</a>
+                        <button class="btn btn-outline" id="copyEmailBtn">📋 复制邮箱</button>
+                    </div>
+                </div>
+                
+                <!-- 头像与统计数据区块 (升级交互) -->
+                <div class="hero-image-stats">
+                    <div class="avatar-wrapper" id="avatarWrapper">
+                        <div class="avatar-ring"></div>
+                        <div class="avatar-glow"></div>
+                        <img src="logo.jpg" alt="李子琛头像" class="avatar-img" id="avatarImg"/>
+                        <div class="avatar-badge">🎯 准大一</div>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item" data-count="3">
+                            <div class="number" id="stat1">0</div>
+                            <div class="label">年学生干部</div>
+                        </div>
+                        <div class="stat-item" data-count="220">
+                            <div class="number" id="stat2">0</div>
+                            <div class="label">活动参与人次</div>
+                        </div>
+                        <div class="stat-item" data-count="92">
+                            <div class="number" id="stat3">0</div>
+                            <div class="label">活动好评率 %</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        🎯 横向滑动板块 (包含 5 张卡片)
+        ============================================================ -->
+        <section id="cards" class="container" style="padding-bottom: 1rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+                <div style="font-size:0.85rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">
+                    📋 探索 <span style="color:var(--primary);">我的履历</span> · 滚动滑动
+                    <span style="display:inline-flex;align-items:center;gap:0.1rem;margin-left:0.2rem;">
+                        <span class="emoji-trigger" data-emoji="📌" role="button" tabindex="0" aria-label="图钉动画">📌</span>
+                        <span class="emoji-trigger" data-emoji="🚀" role="button" tabindex="0" aria-label="火箭动画">🚀</span>
+                        <span class="emoji-trigger" data-emoji="🧰" role="button" tabindex="0" aria-label="工具箱动画">🧰</span>
+                        <span class="emoji-trigger" data-emoji="🎓" role="button" tabindex="0" aria-label="博士帽动画">🎓</span>
+                    </span>
+                </div>
+                <button id="randomBtn" style="background:var(--primary);color:#fff;border:none;padding:0.3rem 1rem;border-radius:30px;font-size:0.75rem;font-weight:600;cursor:pointer;transition:all 0.3s;display:inline-flex;align-items:center;gap:0.3rem;">🎲 随机</button>
+            </div>
+
+            <!-- 横向滑动容器 -->
+            <div class="scroll-pin-wrapper" id="scrollPinWrapper">
+                <div class="scroll-pin-sticky" id="scrollPinSticky">
+                    <!-- 风筝层 -->
+                    <div class="kite-wrapper" id="kiteWrapper">
+                        <div class="kite" id="kite">🪁</div>
+                        <div class="kite-string" id="kiteString" style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:40px;width:2px;background:rgba(100,100,100,0.2);"></div>
+                    </div>
+
+                    <div class="horizontal-track-container">
+                        <div class="horizontal-track" id="horizontalTrack">
+                            <!-- 卡片 1: 经历 -->
+                            <div class="slide-card" data-tile="experience">
+                                <span class="card-index">01</span>
+                                <span class="card-emoji">📌</span>
+                                <div class="card-title">经历</div>
+                                <div class="card-sub">校园 · 项目</div>
+                            </div>
+                            <!-- 卡片 2: 项目 -->
+                            <div class="slide-card" data-tile="projects">
+                                <span class="card-index">02</span>
+                                <span class="card-emoji">🚀</span>
+                                <div class="card-title">项目</div>
+                                <div class="card-sub">3 个代表作</div>
+                            </div>
+                            <!-- 卡片 3: 技能 -->
+                            <div class="slide-card" data-tile="skills">
+                                <span class="card-index">03</span>
+                                <span class="card-emoji">🧰</span>
+                                <div class="card-title">技能</div>
+                                <div class="card-sub">4 大领域</div>
+                            </div>
+                            <!-- 卡片 4: 教育 -->
+                            <div class="slide-card" data-tile="education">
+                                <span class="card-index">04</span>
+                                <span class="card-emoji">🎓</span>
+                                <div class="card-title">教育</div>
+                                <div class="card-sub">3 段历程</div>
+                            </div>
+                            <!-- 卡片 5: 证书 -->
+                            <div class="slide-card" data-tile="certificates">
+                                <span class="card-index">05</span>
+                                <span class="card-emoji">📜</span>
+                                <div class="card-title">证书</div>
+                                <div class="card-sub">20+ 项专业认证</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 滚动进度指示器 -->
+            <div class="scroll-progress" id="scrollProgress">
+                <span id="progressLabel">0%</span>
+                <div class="bar"><div class="fill" id="progressFill"></div></div>
+                <span>滑动探索</span>
+            </div>
+        </section>
+
+        <!-- ===== Footer ===== -->
+        <footer class="container">
+            <div class="quote-wrapper" id="quoteWrapper">
+                <span class="quote-text" id="quoteText">“山高千仞，只登一步。”</span>
+                <span class="quote-hint">✨ 点击有彩蛋</span>
+            </div>
+            <div class="copyright">© 2026 李子琛 · 最后更新 2026年8月</div>
+        </footer>
+
+    </main>
+
+    <!-- ============================================================
+    OVERLAY
+    ============================================================ -->
+    <div class="overlay" id="overlay">
+        <div class="overlay-backdrop" id="overlayBackdrop"></div>
+        <div class="overlay-card" id="overlayCard">
+            <button class="overlay-close" id="overlayClose" aria-label="关闭">✕</button>
+            <div class="ol-title"><span class="ol-emoji"></span> <span id="olTitleText"></span></div>
+            <div class="ol-sub" id="olSub"></div>
+            <div class="ol-body" id="olBody"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ============================================================
+            // 监测本地 file:// 协议，并智能提示用户
+            // ============================================================
+            if (window.location.protocol === 'file:') {
+                const banner = document.createElement('div');
+                banner.style.cssText = `
+                    position: fixed; top: 0; left: 0; width: 100%; z-index: 99999; 
+                    background: #fff3cd; color: #856404; padding: 12px 20px; text-align: center; 
+                    font-weight: 600; border-bottom: 2px solid #ffc107; 
+                    backdrop-filter: blur(6px);
+                `;
+                banner.innerHTML = `
+                    ⚠️ 检测到您正在直接打开本地网页文件（<code>file://</code>协议）。
+                    <strong>受浏览器安全策略限制，头像与20多张证书图片无法在本地直接加载显示。</strong>
+                    <br>👉 请使用 <strong>VS Code 的 Live Server</strong>，或在终端运行 <code>python -m http.server</code>，然后在浏览器访问 <code>http://localhost:8000</code> 即可完美展现！
+                `;
+                document.body.prepend(banner);
+                document.body.style.paddingTop = '50px';
+            }
+
+            // ============================================================
+            // 头像 3D 悬浮交互
+            // ============================================================
+            const avatarWrapper = document.getElementById('avatarWrapper');
+            const avatarImg = document.getElementById('avatarImg');
+
+            if (avatarWrapper && avatarImg) {
+                avatarWrapper.addEventListener('mousemove', (e) => {
+                    const rect = avatarWrapper.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    // 控制在 -8deg 到 8deg 之间，形成自然视差
+                    const rotateX = ((y - centerY) / centerY) * -12;
+                    const rotateY = ((x - centerX) / centerX) * 12;
+                    
+                    avatarImg.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+                });
+
+                avatarWrapper.addEventListener('mouseenter', () => {
+                    avatarImg.style.transition = 'transform 0.1s ease-out';
+                });
+
+                avatarWrapper.addEventListener('mouseleave', () => {
+                    avatarImg.style.transform = 'rotateX(0) rotateY(0) scale(1)';
+                    avatarImg.style.transition = 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                });
+            }
+
+
+            // ============================================================
+            // DATA — 五个板块的内容 (证书加上了优雅的 onerror 降级)
+            // ============================================================
+            const certFiles = [
+              'datawhale_ai_analysis.jpg', 'datawhale_agent_engineer.jpg', 'datawhale_ai_programming.jpg',
+              'datawhale_finetuning_engineer.jpg', 'datawhale_agent_engineer2.jpg', 'datawhale_llm_dev.jpg',
+              'datawhale_prompt_engineer.jpg', 'iflytek_agent.jpg', 'iflytek_finetuning.jpg',
+              'iflytek_rag.jpg', 'iflytek_prompt.jpg', 'ai4s_python.jpg',
+              'aliyun_clouder_coding.jpg', 'aliyun_clouder_rag.jpg', 'aliyun_clouder_vision_adv.jpg',
+              'aliyun_clouder_spring_ai.jpg', 'aliyun_clouder_vision_basic.jpg', 'aliyun_clouder_content.jpg',
+              'aliyun_clouder_aigc.jpg', 'aliyun_trainer_junior.jpg', 'aliyun_trainer_advanced.jpg'
+            ];
+
+            // 核心改进：给 img 标签加上 onerror，如果在本地双击导致加载失败，会显示友好的占位提示
+            const certHtml = `<div class="cert-grid">${certFiles.map(f => `<div class="cert-item"><img src="${f}" alt="证书" onerror="this.outerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;height:100%;color:#aaa;font-size:0.8rem;text-align:center;padding:10px;\\'>加载失败<br>需服务器环境</div>'" onclick="window.open('${f}','_blank')"></div>`).join('')}</div>`;
+
+            const contentMap = {
+                experience: {
+                    emoji: '📌',
+                    title: '经历',
+                    sub: '校园 · 项目',
+                    body: `
+                <div class="exp-item">
+                  <div class="exp-header"><h3>团支书 &amp; 体育委员</h3><span class="meta">河北正定中学 · 2023.09 – 2026.06</span></div>
+                  <div class="exp-sub">班级日常事务管理与协调</div>
+                  <ul class="exp-desc">
+                    <li>搭建「班委—小组长—同学」三级沟通机制，信息传达效率提升约 40%</li>
+                    <li>每周组织班委例会，协调各委员工作，班级学期考核连续两学期位列年级前 5</li>
+                    <li>主导 3 次班级团建（户外拓展、志愿服务、学习分享会），营造积极班风</li>
+                  </ul>
+                </div>
+                <div class="exp-item">
+                  <div class="exp-header"><h3>“红色星火”主题班会系列活动</h3><span class="meta">总策划 · 2024.09 – 2025.01</span></div>
+                  <div class="exp-sub">弘扬红色精神 · 覆盖 56 名同学</div>
+                  <ul class="exp-desc">
+                    <li>独立策划并主讲 4 场系列班会，累计参与逾 220 人次，获班主任与年级德育处好评</li>
+                    <li>创新「红色故事+小组研讨+感悟写作」三位一体模式，92% 同学认为理解明显加深</li>
+                    <li>统筹资料、流程、多媒体制作与现场控场，每场 45 分钟内高效完成</li>
+                  </ul>
+                </div>
+                <div class="exp-item">
+                  <div class="exp-header"><h3>校园趣味运动会</h3><span class="meta">体育委员 · 2025.04 – 2025.05</span></div>
+                  <div class="exp-sub">团体总分第二名 · 12 个班级参赛</div>
+                  <ul class="exp-desc">
+                    <li>负责人员选拔、项目分配及赛前训练，组建 3 支小队共 30 人，覆盖 5 个集体项目</li>
+                    <li>制定 6 次模拟演练计划，优化人员搭配与协作节奏，团队配合度显著提升</li>
+                    <li>现场调度与战术调整，5 个项目进入前三，荣获“精神文明先进集体”称号</li>
+                  </ul>
+                </div>
+                <div class="exp-item">
+                  <div class="exp-header"><h3>班级管理机制优化</h3><span class="meta">2023.09 – 2026.06</span></div>
+                  <ul class="exp-desc">
+                    <li>设计并执行“班委轮值+小组长负责”制度，班级事务响应时间缩短约 30%</li>
+                    <li>建立班级活动档案库，沉淀 10+ 份可复用的活动方案与总结模板</li>
+                  </ul>
+                </div>
+                <div class="exp-item">
+                  <div class="exp-header"><h3>体育赛事组织流程标准化</h3><span class="meta">2025.04 – 2025.05</span></div>
+                  <ul class="exp-desc">
+                    <li>梳理运动会全流程（选拔—训练—比赛—复盘），形成标准化操作清单</li>
+                    <li>赛后撰写总结报告，为后续班级体育活动提供可复用框架</li>
+                  </ul>
+                </div>
+                <div class="exp-item">
+                  <div class="exp-header"><h3>班级思想引领建设</h3><span class="meta">2024.09 – 2025.06</span></div>
+                  <ul class="exp-desc">
+                    <li>结合时事与红色教育，策划 2 场校外志愿服务与 1 场红色基地参观</li>
+                    <li>班级团支部获评校级“优秀团支部”称号</li>
+                  </ul>
+                </div>
+              `
+                },
+                projects: {
+                    emoji: '🚀',
+                    title: '项目',
+                    sub: '3 个代表作',
+                    body: `
+                <div class="project-grid">
+                  <div class="project-card">
+                    <h4>红色星火 · 主题班会系列</h4>
+                    <div class="p-meta">2024.09 – 2025.01 · 总策划</div>
+                    <p>4 场系列班会，覆盖 56 人，创新三位一体模式，92% 好评率，作为优秀案例在年级推广。</p>
+                    <div class="tags"><span class="tag">活动策划</span><span class="tag">多媒体制作</span><span class="tag">团队协作</span></div>
+                  </div>
+                  <div class="project-card">
+                    <h4>趣味运动会 · 团体第二</h4>
+                    <div class="p-meta">2025.04 – 2025.05 · 领队</div>
+                    <p>带领 30 人队伍，5 个项目进入前三，获得“精神文明先进集体”称号。</p>
+                    <div class="tags"><span class="tag">组织协调</span><span class="tag">战术制定</span><span class="tag">现场调度</span></div>
+                  </div>
+                  <div class="project-card">
+                    <h4>班级管理效能提升</h4>
+                    <div class="p-meta">2023.09 – 2026.06 · 负责人</div>
+                    <p>搭建三级沟通机制，信息传达效率提升 40%，班级考核连续两学期年级前 5。</p>
+                    <div class="tags"><span class="tag">制度设计</span><span class="tag">团队管理</span><span class="tag">流程优化</span></div>
+                  </div>
+                </div>
+              `
+                },
+                skills: {
+                    emoji: '🧰',
+                    title: '技能',
+                    sub: '4 大领域',
+                    body: `
+                <div class="skills-grid">
+                  <div class="skill-group"><h4>📁 办公软件</h4><div class="skill-items"><span class="badge">Word 高级排版</span><span class="badge">Excel 数据透视</span><span class="badge">PPT 演示设计</span></div></div>
+                  <div class="skill-group"><h4>📊 数据分析</h4><div class="skill-items"><span class="badge">数据清洗</span><span class="badge">基础统计</span><span class="badge">可视化图表</span></div></div>
+                  <div class="skill-group"><h4>🗣️ 沟通与组织</h4><div class="skill-items"><span class="badge">活动策划</span><span class="badge">统筹协调</span><span class="badge">公众演讲</span></div></div>
+                  <div class="skill-group"><h4>🏃 运动与体能</h4><div class="skill-items"><span class="badge">乒乓球</span><span class="badge">羽毛球</span><span class="badge">中长跑</span></div></div>
+                </div>
+              `
+                },
+                education: {
+                    emoji: '🎓',
+                    title: '教育',
+                    sub: '3 段历程',
+                    body: `
+                <div class="edu-item"><div><span class="school">河北工业大学</span> <span class="major">· 交通工程</span></div><span class="year">2026.09 入学 · 预期 2030.06 毕业</span></div>
+                <div class="edu-detail">本科 · 工学学士学位</div>
+                <div class="edu-item" style="margin-top:0.6rem;"><div><span class="school">河北正定中学</span> <span class="major">· 理科方向</span></div><span class="year">2023.09 – 2026.06</span></div>
+                <div class="edu-detail">综合成绩年级前 18%，数学与物理单科多次前 10% · 连续三年“优秀学生干部”</div>
+                <div class="edu-item" style="margin-top:0.6rem;"><div><span class="school">龙凤中学</span></div><span class="year">2020.09 – 2023.06</span></div>
+                <div class="edu-detail">中考总分全县前 5%，考入省级示范性高中</div>
+              `
+                },
+                certificates: {
+                    emoji: '📜',
+                    title: '证书',
+                    sub: '20+ 项专业认证',
+                    body: certHtml
+                }
+            };
+
+            // ============================================================
+            // DOM refs
+            // ============================================================
+            const track = document.getElementById('horizontalTrack');
+            const wrapper = document.getElementById('scrollPinWrapper');
+            const sticky = document.getElementById('scrollPinSticky');
+            const progressFill = document.getElementById('progressFill');
+            const progressLabel = document.getElementById('progressLabel');
+            const cards = document.querySelectorAll('.slide-card');
+            const kite = document.getElementById('kite');
+            const kiteString = document.getElementById('kiteString');
+
+            const overlay = document.getElementById('overlay');
+            const overlayCard = document.getElementById('overlayCard');
+            const overlayBackdrop = document.getElementById('overlayBackdrop');
+            const overlayClose = document.getElementById('overlayClose');
+            const olEmoji = document.querySelector('.ol-emoji');
+            const olTitleText = document.getElementById('olTitleText');
+            const olSub = document.getElementById('olSub');
+            const olBody = document.getElementById('olBody');
+
+            let currentTile = null;
+            let isOpen = false;
+            let trackWidth = 0;
+            let containerWidth = 0;
+            let maxScroll = 0;
+
+            // ============================================================
+            // 计算滑动参数
+            // ============================================================
+            function calcScroll() {
+                const rect = track.getBoundingClientRect();
+                trackWidth = rect.width;
+                const containerRect = sticky.getBoundingClientRect();
+                containerWidth = containerRect.width;
+                maxScroll = Math.max(0, trackWidth - containerWidth + 32);
+            }
+
+            // ============================================================
+            // 🪁 更新风筝位置
+            // ============================================================
+            function updateKite(progress) {
+                const x = -30 + progress * 200;
+                const yBase = 25;
+                const amplitude = 28;
+                const phase = 0.3;
+                const y = yBase + amplitude * Math.sin(progress * Math.PI * 2.8 + phase);
+                const rotation = -18 + progress * 48 + 10 * Math.sin(progress * Math.PI * 1.5);
+                const scale = 0.92 + 0.18 * Math.sin(progress * Math.PI * 2.2 + 1.2);
+                kite.style.transform = `translate(${x}%, ${y}%) rotate(${rotation}deg) scale(${scale})`;
+                if (kiteString) {
+                    const rect = kite.getBoundingClientRect();
+                    const parentRect = kite.parentElement.getBoundingClientRect();
+                    const kiteCenterX = rect.left + rect.width / 2 - parentRect.left;
+                    const kiteBottom = rect.bottom - parentRect.top;
+                    kiteString.style.left = kiteCenterX + 'px';
+                    kiteString.style.top = (kiteBottom - 8) + 'px';
+                    kiteString.style.height = Math.max(20, 80 - progress * 50) + 'px';
+                    kiteString.style.opacity = 0.15 + 0.2 * (1 - progress);
+                }
+            }
+
+            // ============================================================
+            // 滚动驱动横向位移 + 风筝
+            // ============================================================
+            function updateScroll() {
+                if (!wrapper) return;
+                const wrapperRect = wrapper.getBoundingClientRect();
+                const wrapperHeight = wrapperRect.height;
+                const scrolled = window.scrollY - wrapperRect.top;
+                const progress = Math.max(0, Math.min(1, scrolled / (wrapperHeight - window.innerHeight * 0.9)));
+
+                const pct = Math.round(progress * 100);
+                progressFill.style.width = pct + '%';
+                progressLabel.textContent = pct + '%';
+
+                const offset = progress * maxScroll;
+                track.style.transform = 'translateX(-' + offset + 'px)';
+
+                updateKite(progress);
+            }
+
+            // ============================================================
+            // 窗口变化重新计算
+            // ============================================================
+            function onResize() {
+                calcScroll();
+                updateScroll();
+            }
+
+            // ============================================================
+            // 打开 / 关闭 Overlay
+            // ============================================================
+            function openOverlay(tile, content) {
+                if (isOpen) return;
+                isOpen = true;
+
+                cards.forEach(c => c.classList.remove('active-tile'));
+                tile.classList.add('active-tile');
+                currentTile = tile;
+
+                olEmoji.textContent = content.emoji;
+                olTitleText.textContent = content.title;
+                olSub.textContent = content.sub;
+                olBody.innerHTML = content.body;
+
+                const rect = tile.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                const pctX = (cx / window.innerWidth) * 100;
+                const pctY = (cy / window.innerHeight) * 100;
+                overlayCard.style.transformOrigin = pctX + '% ' + pctY + '%';
+
+                overlayCard.style.transition = 'none';
+                overlayCard.style.transform = 'scale(0.15)';
+                overlayCard.style.opacity = '0';
+                overlay.classList.add('open');
+                void overlayCard.offsetHeight;
+                overlayCard.style.transition = '';
+                overlayCard.style.transform = 'scale(1)';
+                overlayCard.style.opacity = '1';
+
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeOverlay() {
+                if (!isOpen) return;
+                isOpen = false;
+
+                if (currentTile) {
+                    const rect = currentTile.getBoundingClientRect();
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+                    const pctX = (cx / window.innerWidth) * 100;
+                    const pctY = (cy / window.innerHeight) * 100;
+                    overlayCard.style.transformOrigin = pctX + '% ' + pctY + '%';
+                }
+                overlayCard.style.transform = 'scale(0.15)';
+                overlayCard.style.opacity = '0';
+
+                setTimeout(() => {
+                    overlay.classList.remove('open');
+                    overlayCard.style.transform = '';
+                    overlayCard.style.opacity = '';
+                    document.body.style.overflow = '';
+                    if (currentTile) {
+                        currentTile.classList.remove('active-tile');
+                        currentTile = null;
+                    }
+                }, 450);
+            }
+
+            // ============================================================
+            // 卡片点击 & 3D 倾斜
+            // ============================================================
+            cards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    const key = this.getAttribute('data-tile');
+                    const content = contentMap[key];
+                    if (!content) return;
+                    if (isOpen && currentTile === this) {
+                        closeOverlay();
+                        return;
+                    }
+                    openOverlay(this, content);
+                });
+
+                card.addEventListener('mousemove', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -12;
+                    const rotateY = ((x - centerX) / centerX) * 12;
+                    this.style.transform =
+                        `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                    this.style.transition = 'transform 0.08s ease-out';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+            });
+
+            overlayClose.addEventListener('click', closeOverlay);
+            overlayBackdrop.addEventListener('click', closeOverlay);
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && isOpen) closeOverlay();
+            });
+
+            // ============================================================
+            // 随机探索
+            // ============================================================
+            document.getElementById('randomBtn').addEventListener('click', function() {
+                const keys = Object.keys(contentMap);
+                const randomKey = keys[Math.floor(Math.random() * keys.length)];
+                const targetCard = Array.from(cards).find(c => c.getAttribute('data-tile') === randomKey);
+                if (targetCard) {
+                    targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    if (isOpen && currentTile === targetCard) {
+                        closeOverlay();
+                        setTimeout(() => { openOverlay(targetCard, contentMap[randomKey]); }, 400);
+                    } else if (isOpen) {
+                        closeOverlay();
+                        setTimeout(() => { openOverlay(targetCard, contentMap[randomKey]); }, 400);
+                    } else {
+                        openOverlay(targetCard, contentMap[randomKey]);
+                    }
+                }
+            });
+
+            // ============================================================
+            // 主题切换
+            // ============================================================
+            const themeToggle = document.getElementById('themeToggle');
+            const html = document.documentElement;
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) html.setAttribute('data-theme', savedTheme);
+            else if (window.matchMedia('(prefers-color-scheme: dark)').matches) html.setAttribute('data-theme', 'dark');
+
+            themeToggle.addEventListener('click', function() {
+                const current = html.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+            });
+
+            // ============================================================
+            // 主题色切换
+            // ============================================================
+            const colorToggle = document.getElementById('colorToggle');
+            const colors = ['', 'purple', 'green', 'orange', 'pink'];
+            let colorIndex = 0;
+            const savedColor = localStorage.getItem('theme-color');
+            if (savedColor) {
+                const idx = colors.indexOf(savedColor);
+                if (idx !== -1) colorIndex = idx;
+                html.setAttribute('data-theme-color', savedColor);
+            }
+            colorToggle.addEventListener('click', function() {
+                colorIndex = (colorIndex + 1) % colors.length;
+                const color = colors[colorIndex];
+                if (color) {
+                    html.setAttribute('data-theme-color', color);
+                    localStorage.setItem('theme-color', color);
+                } else {
+                    html.removeAttribute('data-theme-color');
+                    localStorage.removeItem('theme-color');
+                }
+            });
+
+            // ============================================================
+            // 复制邮箱
+            // ============================================================
+            document.getElementById('copyEmailBtn').addEventListener('click', function() {
+                const email = '2128196504@qq.com';
+                navigator.clipboard.writeText(email).then(() => {
+                    const orig = this.textContent;
+                    this.textContent = '✅ 已复制';
+                    setTimeout(() => { this.textContent = orig; }, 2000);
+                }).catch(() => {
+                    const input = document.createElement('input');
+                    input.value = email;
+                    document.body.appendChild(input);
+                    input.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(input);
+                    const orig = this.textContent;
+                    this.textContent = '✅ 已复制';
+                    setTimeout(() => { this.textContent = orig; }, 2000);
+                });
+            });
+
+            // ============================================================
+            // Back to Top
+            // ============================================================
+            const backTop = document.getElementById('backTop');
+            window.addEventListener('scroll', function() {
+                const current = window.pageYOffset || document.documentElement.scrollTop;
+                backTop.classList.toggle('visible', current > 300);
+                updateScroll();
+            });
+            backTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ============================================================
+            // 窗口变化
+            // ============================================================
+            window.addEventListener('resize', onResize);
+
+            // ============================================================
+            // 初始化
+            // ============================================================
+            setTimeout(() => {
+                calcScroll();
+                updateScroll();
+            }, 100);
+
+            // ============================================================
+            // 打字效果
+            // ============================================================
+            (function typeEffect() {
+                const span = document.querySelector('#typingTitle .highlight');
+                if (!span) return;
+                const text = '李子琛';
+                let idx = 0,
+                    del = false;
+                const spd = 120;
+
+                function type() {
+                    if (!del) {
+                        span.textContent = text.substring(0, idx + 1);
+                        idx++;
+                        if (idx === text.length) { setTimeout(() => { del = true;
+                                setTimeout(type, 1500); }, 800); return; }
+                        setTimeout(type, spd);
+                    } else {
+                        span.textContent = text.substring(0, idx - 1);
+                        idx--;
+                        if (idx === 0) { del = false;
+                            setTimeout(type, 400); return; }
+                        setTimeout(type, spd / 2);
+                    }
+                }
+                span.textContent = '';
+                setTimeout(type, 300);
+            })();
+
+            // ============================================================
+            // 统计数字计数器
+            // ============================================================
+            (function counter() {
+                const nums = document.querySelectorAll('.stat-item .number');
+                let started = false;
+
+                function animate(el, target) {
+                    let cur = 0;
+                    const step = Math.ceil(target / 40);
+                    const timer = setInterval(() => {
+                        cur += step;
+                        if (cur >= target) { cur = target;
+                            clearInterval(timer); }
+                        el.textContent = cur;
+                    }, 30);
+                }
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !started) {
+                            started = true;
+                            nums.forEach(el => {
+                                const p = el.closest('.stat-item');
+                                const t = parseInt(p.getAttribute('data-count'), 10);
+                                animate(el, t);
+                            });
+                        }
+                    });
+                }, { threshold: 0.3 });
+                const stats = document.querySelector('.hero-stats');
+                if (stats) obs.observe(stats);
+            })();
+
+            // ============================================================
+            // 粒子背景
+            // ============================================================
+            (function particles() {
+                const canvas = document.getElementById('particleCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                let w, h;
+                let particles = [];
+                const N = 45;
+
+                function resize() {
+                    const r = canvas.parentElement.getBoundingClientRect();
+                    canvas.width = r.width;
+                    canvas.height = r.height;
+                    w = canvas.width;
+                    h = canvas.height;
+                }
+                resize();
+                window.addEventListener('resize', resize);
+
+                class Particle {
+                    constructor() { this.reset(); }
+                    reset() {
+                        this.x = Math.random() * w;
+                        this.y = Math.random() * h;
+                        this.vx = (Math.random() - 0.5) * 0.6;
+                        this.vy = (Math.random() - 0.5) * 0.6;
+                        this.r = Math.random() * 2 + 1;
+                    }
+                    update() {
+                        this.x += this.vx;
+                        this.y += this.vy;
+                        if (this.x < 0 || this.x > w) { this.vx *= -1;
+                            this.x = Math.min(Math.max(this.x, 0), w); }
+                        if (this.y < 0 || this.y > h) { this.vy *= -1;
+                            this.y = Math.min(Math.max(this.y, 0), h); }
+                    }
+                    draw() {
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(37, 99, 235, 0.20)';
+                        ctx.fill();
+                    }
+                }
+                for (let i = 0; i < N; i++) particles.push(new Particle());
+
+                function drawLines() {
+                    for (let i = 0; i < particles.length; i++) {
+                        for (let j = i + 1; j < particles.length; j++) {
+                            const dx = particles[i].x - particles[j].x;
+                            const dy = particles[i].y - particles[j].y;
+                            const dist = Math.sqrt(dx * dx + dy * dy);
+                            if (dist < 140) {
+                                ctx.beginPath();
+                                ctx.moveTo(particles[i].x, particles[i].y);
+                                ctx.lineTo(particles[j].x, particles[j].y);
+                                ctx.strokeStyle = `rgba(37, 99, 235, ${0.10 * (1 - dist / 140)})`;
+                                ctx.lineWidth = 0.6;
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                }
+
+                function anim() {
+                    ctx.clearRect(0, 0, w, h);
+                    particles.forEach(p => { p.update();
+                        p.draw(); });
+                    drawLines();
+                    requestAnimationFrame(anim);
+                }
+                anim();
+            })();
+
+            // ============================================================
+            // 座右铭彩蛋
+            // ============================================================
+            const quoteWrapper = document.getElementById('quoteWrapper');
+            const quoteText = document.getElementById('quoteText');
+            const msgs = ['👣 一步一个脚印', '🌟 继续前进！', '🚀 你已登上一阶', '💪 坚持就是胜利', '🎯 目标就在前方'];
+            let qi = 0;
+
+            quoteWrapper.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const orig = quoteText.textContent;
+                quoteText.textContent = msgs[qi % msgs.length];
+                qi++;
+                quoteText.style.color = 'var(--primary)';
+                setTimeout(() => {
+                    quoteText.textContent = orig;
+                    quoteText.style.color = '';
+                }, 1500);
+            });
+
+            // ============================================================
+            // 全局涟漪
+            // ============================================================
+            document.addEventListener('click', function(e) {
+                const ripple = document.createElement('div');
+                ripple.className = 'ripple';
+                const size = 50;
+                ripple.style.width = size + 'px';
+                ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - size / 2) + 'px';
+                ripple.style.top = (e.clientY - size / 2) + 'px';
+                document.body.appendChild(ripple);
+                setTimeout(() => { ripple.remove(); }, 800);
+            });
+
+            // ============================================================
+            // Emoji 动画
+            // ============================================================
+            (function emojiTriggers() {
+                const triggers = document.querySelectorAll('.emoji-trigger');
+                const tools = ['🔧', '🔨', '⚙️', '🛠️', '📐'];
+                const books = ['📚', '📖', '📕', '📗', '📘', '📙', '📓', '📔'];
+
+                triggers.forEach(el => {
+                    el.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const emoji = this.getAttribute('data-emoji');
+                        if (!emoji) return;
+                        this.classList.remove('emoji-anim-pin', 'emoji-anim-rocket', 'emoji-anim-toolbox',
+                            'emoji-anim-cap');
+                        void this.offsetWidth;
+
+                        if (emoji === '🧰') {
+                            this.classList.add('emoji-anim-toolbox');
+                            const rect = this.getBoundingClientRect();
+                            const cx = rect.left + rect.width / 2;
+                            const cy = rect.top + rect.height / 2;
+                            const count = 5;
+                            const angleStep = (Math.PI * 2) / count;
+                            const startAngle = Math.random() * Math.PI * 2;
+                            for (let i = 0; i < count; i++) {
+                                const tool = document.createElement('span');
+                                tool.className = 'fly-tool';
+                                tool.textContent = tools[i % tools.length];
+                                const angle = startAngle + i * angleStep + (Math.random() - 0.5) * 0.4;
+                                const dist = 60 + Math.random() * 70;
+                                const tx = Math.cos(angle) * dist;
+                                const ty = Math.sin(angle) * dist - 20;
+                                tool.style.setProperty('--tx', tx + 'px');
+                                tool.style.setProperty('--ty', ty + 'px');
+                                tool.style.left = cx + 'px';
+                                tool.style.top = cy + 'px';
+                                tool.style.fontSize = (1.4 + Math.random() * 0.6) + 'rem';
+                                document.body.appendChild(tool);
+                                setTimeout(() => { if (tool.parentNode) tool.remove(); }, 950);
+                            }
+                            setTimeout(() => { this.classList.remove('emoji-anim-toolbox'); }, 950);
+                            return;
+                        }
+
+                        if (emoji === '🚀') {
+                            this.classList.add('emoji-anim-rocket');
+                            setTimeout(() => { this.classList.remove('emoji-anim-rocket'); }, 1000);
+                            return;
+                        }
+
+                        if (emoji === '🎓') {
+                            this.classList.add('emoji-anim-cap');
+                            setTimeout(() => {
+                                const rect = this.getBoundingClientRect();
+                                const cx = rect.left + rect.width / 2;
+                                const cy = rect.top + rect.height / 2;
+                                const count = 6 + Math.floor(Math.random() * 4);
+                                const angleStep = (Math.PI * 2) / count;
+                                const startAngle = Math.random() * Math.PI * 2;
+                                for (let i = 0; i < count; i++) {
+                                    const book = document.createElement('span');
+                                    book.className = 'fly-book';
+                                    book.textContent = books[i % books.length];
+                                    const angle = startAngle + i * angleStep + (Math.random() - 0.5) * 0.5;
+                                    const dist = 70 + Math.random() * 80;
+                                    const tx = Math.cos(angle) * dist;
+                                    const ty = Math.sin(angle) * dist - 30;
+                                    book.style.setProperty('--tx', tx + 'px');
+                                    book.style.setProperty('--ty', ty + 'px');
+                                    book.style.left = cx + 'px';
+                                    book.style.top = cy + 'px';
+                                    book.style.fontSize = (1.6 + Math.random() * 0.8) + 'rem';
+                                    book.style.transform = `rotate(${Math.random() * 360}deg)`;
+                                    document.body.appendChild(book);
+                                    setTimeout(() => { if (book.parentNode) book.remove(); }, 950);
+                                }
+                            }, 600);
+                            setTimeout(() => { this.classList.remove('emoji-anim-cap'); }, 1000);
+                            return;
+                        }
+
+                        if (emoji === '📌') {
+                            this.classList.add('emoji-anim-pin');
+                            setTimeout(() => { this.classList.remove('emoji-anim-pin'); }, 700);
+                        }
+                    });
+
+                    el.addEventListener('keydown', function(e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            this.click();
+                        }
+                    });
+                });
+            })();
+
+            // ============================================================
+            // 彩蛋：连续点击卡片 emoji 5 次触发撒花
+            // ============================================================
+            (function easterEgg() {
+                const tileEmojis = document.querySelectorAll('.slide-card .card-emoji');
+                const counts = new Map();
+
+                tileEmojis.forEach(el => {
+                    const parent = el.closest('.slide-card');
+                    const key = parent.getAttribute('data-tile');
+                    counts.set(key, 0);
+
+                    el.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const tile = this.closest('.slide-card');
+                        const tileKey = tile.getAttribute('data-tile');
+                        let c = counts.get(tileKey) || 0;
+                        c++;
+                        counts.set(tileKey, c);
+
+                        if (c >= 5) {
+                            triggerConfetti(tile);
+                            counts.set(tileKey, 0);
+                        }
+                    });
+                });
+
+                function triggerConfetti(tile) {
+                    const rect = tile.getBoundingClientRect();
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+
+                    const container = document.createElement('div');
+                    container.className = 'confetti-container';
+                    document.body.appendChild(container);
+
+                    const emojis = ['🎉', '🎊', '✨', '🌟', '💫', '🌈', '🎈', '🎁', '🥳'];
+                    const count = 40;
+                    for (let i = 0; i < count; i++) {
+                        const piece = document.createElement('div');
+                        piece.className = 'confetti-piece';
+                        piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        const angle = Math.random() * Math.PI * 2;
+                        const dist = 80 + Math.random() * 150;
+                        const dx = Math.cos(angle) * dist;
+                        const dy = Math.sin(angle) * dist - 100;
+                        piece.style.left = (cx + dx) + 'px';
+                        piece.style.top = (cy + dy) + 'px';
+                        piece.style.fontSize = (1.2 + Math.random() * 1.5) + 'rem';
+                        piece.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+                        piece.style.animationDelay = (Math.random() * 0.4) + 's';
+                        container.appendChild(piece);
+                    }
+
+                    setTimeout(() => { container.remove(); }, 4000);
+                }
+            })();
+
+        })();
+    </script>
+
+</body>
+</html>
